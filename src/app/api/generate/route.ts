@@ -13,19 +13,29 @@ export async function POST(req: Request) {
         const image = formData.get("image") as File | null;
         const prompt = formData.get("prompt") as string;
 
+        if (!image) {
+            console.log("No image uploaded. Using default image to save quota.");
+            const defaultImagePath = path.join(process.cwd(), "src/app/default.png");
+            const imageBuffer = readFileSync(defaultImagePath);
+            const base64Image = imageBuffer.toString("base64");
+
+            return NextResponse.json({
+                success: true,
+                image: `data:image/png;base64,${base64Image}`
+            });
+        }
+
         const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-image-preview" });
 
         const parts: Part[] = [{ text: prompt }];
 
-        if (image) {
-            const buffer = Buffer.from(await image.arrayBuffer());
-            parts.push({
-                inlineData: {
-                    data: buffer.toString("base64"),
-                    mimeType: image.type,
-                },
-            });
-        }
+        const buffer = Buffer.from(await image.arrayBuffer());
+        parts.push({
+            inlineData: {
+                data: buffer.toString("base64"),
+                mimeType: image.type,
+            },
+        });
 
         const result = await model.generateContent(parts);
         const response = await result.response;
