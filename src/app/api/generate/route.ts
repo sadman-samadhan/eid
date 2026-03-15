@@ -13,7 +13,7 @@ export async function POST(req: Request) {
         const image = formData.get("image") as File | null;
         const prompt = formData.get("prompt") as string;
 
-        const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-image" });
+        const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-image-preview" });
 
         const parts: Part[] = [{ text: prompt }];
 
