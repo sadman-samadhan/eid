@@ -27,7 +27,14 @@ export default async function WishPage({ params }: { params: { id: string } }) {
                 <div className="absolute bottom-20 left-1/4 text-gold-400 opacity-20"><Star size={40} /></div>
             </div>
 
-            <div className="z-10 w-full max-w-md flex flex-col gap-8 items-center text-center">
+            <div className="z-10 w-full max-w-md flex flex-col gap-6 items-center text-center">
+                <Link
+                    href="/"
+                    className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-slate-900 font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-gold-500/25 mb-2"
+                >
+                    <Sparkles className="w-5 h-5" /> Create Your Own Magic Card
+                </Link>
+
                 <h1 className="text-4xl font-bengali font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200 drop-shadow-md">
                     ঈদুল ফিতর মোবারক
                 </h1>
@@ -45,13 +52,6 @@ export default async function WishPage({ params }: { params: { id: string } }) {
                     <p className="text-slate-400 text-sm mb-3 uppercase tracking-wider font-semibold">Share your card</p>
                     <ShareButtons id={params.id} />
                 </div>
-
-                <Link
-                    href="/"
-                    className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-slate-900 font-bold text-lg transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-gold-500/25 mt-4"
-                >
-                    <Sparkles className="w-5 h-5" /> Create Your Own Magic Card
-                </Link>
             </div>
         </main>
     );
