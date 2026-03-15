@@ -138,12 +138,13 @@ export default function Home() {
                 <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl cursor-pointer border-slate-500 hover:border-gold-400 hover:bg-slate-800/50 transition-colors">
                   <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
                     {previewUrl ? (
-                      <img src={previewUrl} alt="Preview" className="h-24 w-auto object-contain rounded-md" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */ }
+                      < img src={previewUrl} alt="Preview" className="h-24 w-auto object-contain rounded-md" />
                     ) : (
-                      <>
-                        <ImageIcon className="w-8 h-8 mb-2 text-slate-400" />
-                        <p className="text-sm text-slate-400">Click to upload image</p>
-                      </>
+                    <>
+                      <ImageIcon className="w-8 h-8 mb-2 text-slate-400" />
+                      <p className="text-sm text-slate-400">Click to upload image</p>
+                    </>
                     )}
                   </div>
                   <input type="file" className="hidden" accept="image/*" onChange={handleImageChange} />
@@ -239,6 +240,7 @@ export default function Home() {
                   className="w-full aspect-[4/5] rounded-3xl overflow-hidden relative shadow-2xl bg-slate-900 font-bengali"
                   style={{ fontFamily: "'Hind Siliguri', sans-serif" }}
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={generatedImg} alt="Generated AI" crossOrigin="anonymous" className="absolute inset-0 w-full h-full object-cover" />
 
                   {/* Overlay */}

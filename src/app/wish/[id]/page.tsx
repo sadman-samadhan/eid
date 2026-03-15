@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Sparkles, Moon, Star, Copy, CheckCircle2 } from "lucide-react";
+import { Sparkles, Moon, Star } from "lucide-react";
 import { list } from "@vercel/blob";
 import ShareButtons from "./ShareButtons";
 
@@ -33,6 +33,7 @@ export default async function WishPage({ params }: { params: { id: string } }) {
                 </h1>
 
                 <div className="w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl shadow-gold-500/20 border border-white/10 relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={imageUrl} alt="Eid Mubarak Greeting" className="absolute inset-0 w-full h-full object-cover" />
                 </div>
 
